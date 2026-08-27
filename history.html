@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>B.Pharmacy | Attendance History</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --primary:#5b4bb7;
+    --secondary:#9b6fd1;
+    --green:#00b894;
+    --red:#e74c3c;
+    --blue:#3498db;
+    --orange:#f39c12;
+}
+
+body{
+    min-height:100vh;
+    padding:14px;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:white;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #ffffff25,
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            #ffffff18,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #211b42,
+            #5b4bb7,
+            #9b6fd1
+        );
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+
+.topbar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.back{
+    width:43px;
+    height:43px;
+    border:1px solid #ffffff35;
+    border-radius:13px;
+    background:#ffffff18;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.title{
+    flex:1;
+    text-align:center;
+}
+
+.title h1{
+    font-size:20px;
+}
+
+.title p{
+    font-size:11px;
+    opacity:.7;
+}
+
+.logout{
+    padding:9px 12px;
+    border:0;
+    border-radius:10px;
+    background:#e74c3c;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:#ffffff18;
+    border:1px solid #ffffff30;
+    backdrop-filter:blur(18px);
+    border-radius:20px;
+    padding:16px;
+    margin-bottom:12px;
+    box-shadow:0 18px 45px #0004;
+}
+
+.userbar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+}
+
+.userbar strong{
+    font-size:14px;
+}
+
+.spacer{
+    flex:1;
+}
+
+/* ================= FILTERS ================= */
+
+.filters{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:9px;
+}
+
+.field label{
+    display:block;
+    font-size:11px;
+    font-weight:750;
+    margin-bottom:5px;
+}
+
+.field input,
+.field select{
+    width:100%;
+    padding:11px;
+    border:0;
+    border-radius:10px;
+    background:white;
+    color:#111827;
+    outline:none;
+}
+
+.search{
+    margin-top:10px;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.btn{
+    padding:11px 14px;
+    border:0;
+    border-radius:10px;
+    color:white;
+    font-weight:750;
+    cursor:pointer;
+}
+
+.blue{
+    background:#1976d2;
+}
+
+.green{
+    background:#00a844;
+}
+
+.red{
+    background:#e53935;
+}
+
+.orange{
+    background:#f39c12;
+    color:#111;
+}
+
+/* ================= STATISTICS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+}
+
+.stat{
+    padding:12px 6px;
+    text-align:center;
+    border-radius:13px;
+    background:#ffffff15;
+    border:1px solid #ffffff25;
+}
+
+.stat b{
+    display:block;
+    font-size:20px;
+}
+
+.stat small{
+    font-size:9px;
+    opacity:.7;
+}
+
+.safe{
+    color:#69f0ae;
+}
+
+.danger{
+    color:#ff8a80;
+}
+
+.warn{
+    color:#ffd54f;
+}
+
+/* ================= TABLE ================= */
+
+.table-box{
+    overflow:auto;
+    background:white;
+    border-radius:15px;
+}
+
+table{
+    width:100%;
+    min-width:850px;
+    border-collapse:collapse;
+    color:#111827;
+}
+
+th{
+    background:#182848;
+    color:white;
+    padding:11px 8px;
+    font-size:11px;
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+
+td{
+    padding:9px 8px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+    font-size:11px;
+}
+
+td.subject{
+    text-align:left;
+    font-weight:650;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 8px;
+    border-radius:8px;
+    font-size:9px;
+    font-weight:800;
+}
+
+.present-badge{
+    background:#c8f7d5;
+    color:#087f23;
+}
+
+.absent-badge{
+    background:#ffd3d0;
+    color:#b71c1c;
+}
+
+.percentage{
+    font-weight:800;
+}
+
+.high{
+    color:#008f4c;
+}
+
+.medium{
+    color:#c88700;
+}
+
+.low{
+    color:#d63031;
+}
+
+/* ================= MESSAGE ================= */
+
+.message{
+    min-height:20px;
+    margin-top:9px;
+    text-align:center;
+    font-size:12px;
+    font-weight:700;
+}
+
+.loading{
+    padding:30px;
+    text-align:center;
+}
+
+.no-data{
+    padding:35px;
+    text-align:center;
+    color:#555;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+    .filters{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:550px){
+
+    .filters{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .action-row{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .title h1{
+        font-size:17px;
+    }
+
+    .logout{
+        font-size:10px;
+        padding:8px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <button
+            class="back"
+            onclick="goDashboard()">
+            ←
+        </button>
+
+        <div class="title">
+
+            <h1>📅 Attendance History</h1>
+
+            <p>
+                B.Pharmacy • 7th Semester
+            </p>
+
+        </div>
+
+        <button
+            class="logout"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- ================= USER ================= -->
+
+    <div class="card">
+
+        <div class="userbar">
+
+            <span>
+                👤 Logged in as
+            </span>
+
+            <strong id="userName">
+                —
+            </strong>
+
+            <span class="spacer"></span>
+
+            <span id="userRole">
+                Student
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FILTER ================= -->
+
+    <div class="card">
+
+        <div class="filters">
+
+            <div class="field">
+
+                <label>
+                    📅 Date
+                </label>
+
+                <input
+                    type="date"
+                    id="dateFilter"
+                    onchange="applyFilters()">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    📚 Subject
+                </label>
+
+                <select
+                    id="subjectFilter"
+                    onchange="applyFilters()">
+
+                    <option value="">
+                        All Subjects
+                    </option>
+
+                    <option>
+                        Instrumental Methods of Analysis
+                    </option>
+
+                    <option>
+                        Novel Drug Delivery System
+                    </option>
+
+                    <option>
+                        Industrial Pharmacy II
+                    </option>
+
+                    <option>
+                        Practice School
+                    </option>
+
+                    <option>
+                        Instrumental Methods of Analysis – Practical
+                    </option>
+
+                    <option>
+                        Practice School / Training
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    👥 Group
+                </label>
+
+                <select
+                    id="groupFilter"
+                    onchange="applyFilters()">
+
+                    <option value="">
+                        All Groups
+                    </option>
+
+                    <option value="A">
+                        Group A
+                    </option>
+
+                    <option value="B">
+                        Group B
+                    </option>
+
+                    <option value="C">
+                        Group C
+                    </option>
+
+                    <option value="D">
+                        Group D
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <input
+            class="field search"
+            id="search"
+            type="text"
+            placeholder="🔍 Search subject, date, enrollment or student..."
+            oninput="applyFilters()">
+
+
+        <div class="actions">
+
+            <button
+                class="btn blue"
+                onclick="loadHistory()">
+                🔄 Refresh
+            </button>
+
+            <button
+                class="btn green"
+                onclick="clearFilters()">
+                ✨ Clear Filters
+            </button>
+
+            <button
+                class="btn orange"
+                onclick="window.print()">
+                🖨️ Print
+            </button>
+
+        </div>
+
+
+        <div
+            id="message"
+            class="message">
+        </div>
+
+    </div>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="card">
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <b id="records">
+                    0
+                </b>
+
+                <small>
+                    Records
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <b
+                    id="present"
+                    class="safe">
+                    0
+                </b>
+
+                <small>
+                    Present
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <b
+                    id="absent"
+                    class="danger">
+                    0
+                </b>
+
+                <small>
+                    Absent
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <b id="total">
+                    0
+                </b>
+
+                <small>
+                    Total
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <b
+                    id="percentage"
+                    class="warn">
+                    0%
+                </b>
+
+                <small>
+                    Percentage
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= HISTORY TABLE ================= -->
+
+    <div class="card">
+
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            S.No.
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Subject
+                        </th>
+
+                        <th>
+                            Group
+                        </th>
+
+                        <th>
+                            Enrollment
+                        </th>
+
+                        <th>
+                            Student Name
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody
+                    id="historyBody">
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="loading">
+
+                            Loading attendance history...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycby2wlNgfHgpJjKhYpEx6sEPJsy5NhN2MwdAEF3h6v1l3RsOONTkL42wdGonfXWv9DogEg/exec";
+
+const loggedIn = sessionStorage.getItem("BP7_LOGGED_IN");
+const session = sessionStorage.getItem("BP7_SESSION");
+const userId = sessionStorage.getItem("BP7_USER_ID");
+const userName = sessionStorage.getItem("BP7_USER_NAME");
+const userRole = sessionStorage.getItem("BP7_ROLE");
+const enrollment = sessionStorage.getItem("BP7_ENROLLMENT");
+
+function apiGet(action, params={}) {
+    const q = new URLSearchParams({action, ...params});
+    return fetch(API_URL + "?" + q.toString(), {cache:"no-store"}).then(async r => {
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch(e) { throw new Error("Invalid API response"); }
+        if (!r.ok) throw new Error(data.message || "Server error");
+        return data;
+    });
+}
+
+function apiPost(action, data={}) {
+    const body = new URLSearchParams({action, ...data});
+    return fetch(API_URL, {
+        method:"POST",
+        body,
+        cache:"no-store"
+    }).then(async r => {
+        const text = await r.text();
+        let result;
+        try { result = JSON.parse(text); } catch(e) { throw new Error("Invalid API response"); }
+        if (!r.ok) throw new Error(result.message || "Server error");
+        return result;
+    });
+}
+
+function clearSession() {
+    sessionStorage.clear();
+}
+
+function forceLogin() {
+    clearSession();
+    window.location.replace("index.html");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+function escapeJS(value) {
+    return String(value ?? "")
+        .replaceAll("\\","\\\\")
+        .replaceAll("'","\\'")
+        .replaceAll("\n","\\n")
+        .replaceAll("\r","\\r");
+}
+
+if(loggedIn !== "true" || !session) forceLogin();
+
+document.getElementById("userName").textContent=userName||userId||"User";
+document.getElementById("userRole").textContent=String(userRole).toLowerCase()==="admin"?"🔐 Administrator":"🎓 Student";
+
+let historyData=[];
+
+async function loadHistory(){
+    const body=document.getElementById("historyBody");
+    body.innerHTML='<tr><td colspan="7" class="loading">⏳ Loading attendance history...</td></tr>';
+
+    try{
+        const params={token:session};
+        const subject=document.getElementById("subjectFilter")?.value||"";
+        const group=document.getElementById("groupFilter")?.value||"ALL";
+        const from=document.getElementById("dateFilter")?.value||"";
+        if(subject) params.subject=subject;
+        if(group && group!=="ALL") params.group=group;
+        if(from) params.from=from;
+
+        const result=await apiGet("attendanceHistory",params);
+        if(!result.success) throw new Error(result.message||"Unable to load history");
+        historyData=result.records||[];
+        populateSubjectAndGroups();
+        applyFilters();
+        showMessage("✅ Attendance history loaded.","success");
+    }catch(error){
+        historyData=[];
+        body.innerHTML='<tr><td colspan="7" class="no-data">❌ '+escapeHTML(error.message)+'</td></tr>';
+        showMessage("❌ "+error.message,"error");
+    }
+}
+
+function populateSubjectAndGroups(){
+    const subject=document.getElementById("subjectFilter");
+    const group=document.getElementById("groupFilter");
+    const oldSubject=subject?.value||"ALL";
+    const oldGroup=group?.value||"ALL";
+    if(subject){
+        const subjects=[...new Set(historyData.map(x=>x.subject).filter(Boolean))].sort();
+        subject.innerHTML='<option value="ALL">All Subjects</option>'+subjects.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+        subject.value=subjects.includes(oldSubject)?oldSubject:"ALL";
+    }
+    if(group){
+        const groups=[...new Set(historyData.map(x=>x.group).filter(Boolean))].sort();
+        group.innerHTML='<option value="ALL">All Groups</option>'+groups.map(g=>`<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join("");
+        group.value=groups.includes(oldGroup)?oldGroup:"ALL";
+    }
+}
+
+function applyFilters(){
+    const subject=document.getElementById("subjectFilter")?.value||"ALL";
+    const group=document.getElementById("groupFilter")?.value||"ALL";
+    const search=(document.getElementById("search")?.value||"").toLowerCase().trim();
+
+    const filtered=historyData.filter(r=>
+        (subject==="ALL" || r.subject===subject) &&
+        (group==="ALL" || r.group===group) &&
+        (!search || `${r.name||""} ${r.enrollment||""} ${r.subject||""}`.toLowerCase().includes(search))
+    );
+    renderHistory(filtered);
+    updateStats(filtered);
+}
+
+function renderHistory(records){
+    const body=document.getElementById("historyBody");
+    if(!records.length){
+        body.innerHTML='<tr><td colspan="7" class="no-data">📭 No records found.</td></tr>';
+        return;
+    }
+    body.innerHTML=records.map((r,i)=>`
+        <tr>
+            <td>${i+1}</td>
+            <td>${escapeHTML(r.date||"")}</td>
+            <td class="subject">${escapeHTML(r.subject||"")}</td>
+            <td>${escapeHTML(r.group||"—")}</td>
+            <td>${escapeHTML(r.enrollment||"")}</td>
+            <td>${escapeHTML(r.name||"")}</td>
+            <td><span class="badge ${String(r.status).toLowerCase()==="present"?"present-badge":"absent-badge"}">${escapeHTML(r.status||"")}</span></td>
+        </tr>
+    `).join("");
+}
+
+function updateStats(records){
+    const present=records.filter(r=>String(r.status).toLowerCase()==="present").length;
+    const absent=records.length-present;
+    const pct=records.length?present/records.length*100:0;
+    document.getElementById("records").textContent=records.length;
+    document.getElementById("present").textContent=present;
+    document.getElementById("absent").textContent=absent;
+    document.getElementById("total").textContent=records.length;
+    document.getElementById("percentage").textContent=pct.toFixed(1)+"%";
+}
+
+function clearFilters(){
+    if(document.getElementById("dateFilter")) document.getElementById("dateFilter").value="";
+    if(document.getElementById("subjectFilter")) document.getElementById("subjectFilter").value="ALL";
+    if(document.getElementById("groupFilter")) document.getElementById("groupFilter").value="ALL";
+    if(document.getElementById("search")) document.getElementById("search").value="";
+    applyFilters();
+}
+
+function showMessage(text,type){
+    const el=document.getElementById("message");
+    el.textContent=text; el.style.color=type==="error"?"#ffb3b3":"#69f0ae";
+}
+function goDashboard(){window.location.href="dashboard.html";}
+async function logout(){try{await apiPost("logout",{token:session});}catch(_){} clearSession();window.location.replace("index.html");}
+
+document.getElementById("dateFilter")?.addEventListener("change",loadHistory);
+document.getElementById("subjectFilter")?.addEventListener("change",applyFilters);
+document.getElementById("groupFilter")?.addEventListener("change",applyFilters);
+document.getElementById("search")?.addEventListener("input",applyFilters);
+loadHistory();
+
+</script>
+
+</body>
+</html>

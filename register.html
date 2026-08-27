@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>B.Pharmacy | Registration</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#5b4bb7;
+    --secondary:#9b6fd1;
+    --success:#00b894;
+    --danger:#e74c3c;
+    --dark:#17142b;
+    --white:#fff;
+}
+
+body{
+    min-height:100vh;
+    padding:20px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    color:white;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255,255,255,.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(255,255,255,.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #211b42,
+            #5b4bb7,
+            #9b6fd1
+        );
+}
+
+.container{
+    width:100%;
+    max-width:480px;
+}
+
+.card{
+    padding:28px 24px;
+
+    border-radius:28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.20),
+            rgba(255,255,255,.08)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.25);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.35);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.logo{
+    width:75px;
+    height:75px;
+
+    border-radius:20px;
+
+    object-fit:cover;
+
+    margin-bottom:10px;
+
+    border:
+        3px solid rgba(255,255,255,.3);
+}
+
+.header h1{
+    font-size:23px;
+    margin-bottom:5px;
+}
+
+.header p{
+    font-size:12px;
+    opacity:.75;
+}
+
+.form-group{
+    margin-bottom:13px;
+}
+
+.form-group label{
+    display:block;
+
+    font-size:12px;
+
+    font-weight:750;
+
+    margin-bottom:6px;
+}
+
+.form-group input{
+    width:100%;
+
+    padding:13px;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    border-radius:12px;
+
+    outline:none;
+
+    background:#fff;
+
+    color:#111827;
+
+    font-size:14px;
+
+    transition:.2s;
+}
+
+.form-group input:focus{
+    border-color:#fff;
+
+    box-shadow:
+        0 0 0 3px rgba(255,255,255,.15);
+}
+
+.password-note{
+    font-size:10px;
+    opacity:.65;
+    margin-top:4px;
+}
+
+.register-btn{
+    width:100%;
+
+    padding:14px;
+
+    margin-top:4px;
+
+    border:none;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00b894,
+            #00cec9
+        );
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.register-btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.2);
+}
+
+.register-btn:active{
+    transform:scale(.98);
+}
+
+.back-btn{
+    width:100%;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    border-radius:12px;
+
+    border:
+        1px solid rgba(255,255,255,.3);
+
+    background:
+        rgba(255,255,255,.10);
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.back-btn:hover{
+    background:
+        rgba(255,255,255,.18);
+}
+
+.message{
+    min-height:25px;
+
+    text-align:center;
+
+    margin-top:12px;
+
+    font-size:12px;
+
+    font-weight:750;
+}
+
+.success{
+    color:#69f0ae;
+}
+
+.error{
+    color:#ffb3b3;
+}
+
+.loading{
+    display:none;
+
+    width:20px;
+    height:20px;
+
+    margin:12px auto 0;
+
+    border:
+        3px solid rgba(255,255,255,.35);
+
+    border-top-color:white;
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.approval-info{
+    margin-top:18px;
+
+    padding:13px;
+
+    border-radius:12px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    font-size:11px;
+
+    line-height:1.6;
+
+    opacity:.85;
+}
+
+.footer{
+    text-align:center;
+
+    margin-top:17px;
+
+    font-size:10px;
+
+    opacity:.55;
+}
+
+@media(max-width:500px){
+
+    body{
+        padding:12px;
+    }
+
+    .card{
+        padding:24px 18px;
+    }
+
+    .header h1{
+        font-size:21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <img
+            src="pic/1.jpg"
+            class="logo"
+            alt="B.Pharmacy">
+
+        <h1>📝 Create Account</h1>
+
+        <p>
+            B.Pharmacy Attendance Management System
+        </p>
+
+    </div>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <form id="registerForm">
+
+
+        <!-- USER ID -->
+
+        <div class="form-group">
+
+            <label for="userId">
+                👤 User ID
+            </label>
+
+            <input
+                type="text"
+                id="userId"
+                placeholder="Create a unique User ID"
+                autocomplete="username"
+                required>
+
+        </div>
+
+
+        <!-- FULL NAME -->
+
+        <div class="form-group">
+
+            <label for="name">
+                🧑 Full Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required>
+
+        </div>
+
+
+        <!-- ENROLLMENT -->
+
+        <div class="form-group">
+
+            <label for="enrollment">
+                🎓 Enrollment Number
+            </label>
+
+            <input
+                type="text"
+                id="enrollment"
+                placeholder="Example: AJU/230001"
+                required>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label for="email">
+                📧 Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required>
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="password">
+                🔑 Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create password"
+                autocomplete="new-password"
+                required>
+
+            <div class="password-note">
+                Minimum 6 characters recommended.
+            </div>
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="confirmPassword">
+                🔐 Confirm Password
+            </label>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Re-enter password"
+                autocomplete="new-password"
+                required>
+
+        </div>
+
+
+        <!-- REGISTER -->
+
+        <button
+            type="submit"
+            class="register-btn"
+            id="registerButton">
+
+            📝 Submit Registration
+
+        </button>
+
+    </form>
+
+
+    <!-- LOADING -->
+
+    <div
+        class="loading"
+        id="loading">
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    <div
+        class="message"
+        id="message">
+    </div>
+
+
+    <!-- BACK -->
+
+    <button
+        class="back-btn"
+        onclick="goLogin()">
+
+        ← Back to Login
+
+    </button>
+
+
+    <!-- APPROVAL INFO -->
+
+    <div class="approval-info">
+
+        🔐 <b>Admin Approval Required</b>
+
+        <br><br>
+
+        After registration, your account will be
+        marked as <b>Pending</b>.
+
+        <br>
+
+        An administrator must approve your account
+        before you can log in.
+
+        <br>
+
+        Once approved, use your User ID and password
+        on the login page.
+
+    </div>
+
+
+    <div class="footer">
+
+        B.Pharmacy • 7th Semester
+
+    </div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycby2wlNgfHgpJjKhYpEx6sEPJsy5NhN2MwdAEF3h6v1l3RsOONTkL42wdGonfXWv9DogEg/exec";
+
+const loggedIn = sessionStorage.getItem("BP7_LOGGED_IN");
+const session = sessionStorage.getItem("BP7_SESSION");
+const userId = sessionStorage.getItem("BP7_USER_ID");
+const userName = sessionStorage.getItem("BP7_USER_NAME");
+const userRole = sessionStorage.getItem("BP7_ROLE");
+const enrollment = sessionStorage.getItem("BP7_ENROLLMENT");
+
+function apiGet(action, params={}) {
+    const q = new URLSearchParams({action, ...params});
+    return fetch(API_URL + "?" + q.toString(), {cache:"no-store"}).then(async r => {
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch(e) { throw new Error("Invalid API response"); }
+        if (!r.ok) throw new Error(data.message || "Server error");
+        return data;
+    });
+}
+
+function apiPost(action, data={}) {
+    const body = new URLSearchParams({action, ...data});
+    return fetch(API_URL, {
+        method:"POST",
+        body,
+        cache:"no-store"
+    }).then(async r => {
+        const text = await r.text();
+        let result;
+        try { result = JSON.parse(text); } catch(e) { throw new Error("Invalid API response"); }
+        if (!r.ok) throw new Error(result.message || "Server error");
+        return result;
+    });
+}
+
+function clearSession() {
+    sessionStorage.clear();
+}
+
+function forceLogin() {
+    clearSession();
+    window.location.replace("index.html");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+function escapeJS(value) {
+    return String(value ?? "")
+        .replaceAll("\\","\\\\")
+        .replaceAll("'","\\'")
+        .replaceAll("\n","\\n")
+        .replaceAll("\r","\\r");
+}
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("registerButton");
+const loading = document.getElementById("loading");
+
+function showMessage(text,type){
+    message.textContent = text;
+    message.className = "message " + (type || "");
+}
+
+function setLoading(status){
+    button.disabled = status;
+    button.style.opacity = status ? ".6" : "1";
+    button.textContent = status ? "Submitting..." : "📝 Submit Registration";
+    loading.style.display = status ? "block" : "none";
+}
+
+form.addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    const userId = document.getElementById("userId").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const enrollment = document.getElementById("enrollment").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(!userId || !name || !enrollment || !email || !password || !confirmPassword)
+        return showMessage("⚠️ Please fill all fields.","error");
+
+    if(!/^[A-Za-z0-9._-]{3,30}$/.test(userId))
+        return showMessage("⚠️ User ID must contain 3–30 letters, numbers, dot, underscore or hyphen.","error");
+
+    if(password.length < 6)
+        return showMessage("⚠️ Password must contain at least 6 characters.","error");
+
+    if(password !== confirmPassword)
+        return showMessage("❌ Passwords do not match.","error");
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        return showMessage("⚠️ Please enter a valid email.","error");
+
+    setLoading(true);
+    showMessage("Sending registration request...","success");
+
+    try{
+        const result = await apiPost("register", {
+            userId,name,enrollment,email,password
+        });
+
+        if(!result.success) throw new Error(result.message || "Registration failed");
+
+        showMessage(
+            "✅ Registration submitted. Your account is Pending until the administrator approves it.",
+            "success"
+        );
+        form.reset();
+
+        setTimeout(() => window.location.href="index.html", 2500);
+    }catch(error){
+        console.error(error);
+        showMessage("❌ " + error.message,"error");
+        setLoading(false);
+    }
+});
+
+function goLogin(){
+    window.location.href = "index.html";
+}
+
+if(loggedIn === "true" && session){
+    window.location.replace(userRole === "admin" ? "admin.html" : "dashboard.html");
+}
+
+</script>
+
+</body>
+</html>

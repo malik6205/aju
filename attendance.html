@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>B.Pharmacy | Attendance</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --primary:#5b4bb7;
+    --secondary:#9b6fd1;
+    --green:#00b894;
+    --red:#e74c3c;
+    --blue:#3498db;
+    --orange:#f39c12;
+}
+
+body{
+    min-height:100vh;
+    padding:14px;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:white;
+
+    background:
+        radial-gradient(circle at 10% 10%,#ffffff25,transparent 28%),
+        radial-gradient(circle at 90% 90%,#ffffff18,transparent 30%),
+        linear-gradient(135deg,#211b42,#5b4bb7,#9b6fd1);
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.back{
+    width:43px;
+    height:43px;
+    border:1px solid #ffffff35;
+    border-radius:13px;
+    background:#ffffff18;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.title{
+    flex:1;
+    text-align:center;
+}
+
+.title h1{
+    font-size:20px;
+}
+
+.title p{
+    font-size:11px;
+    opacity:.7;
+}
+
+.logout{
+    padding:9px 12px;
+    border:0;
+    border-radius:10px;
+    background:#e74c3c;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.card{
+    background:#ffffff18;
+    border:1px solid #ffffff30;
+    backdrop-filter:blur(18px);
+    border-radius:20px;
+    padding:16px;
+    margin-bottom:12px;
+    box-shadow:0 18px 45px #0004;
+}
+
+.userbar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+}
+
+.userbar strong{
+    font-size:14px;
+}
+
+.spacer{
+    flex:1;
+}
+
+.controls{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+}
+
+label{
+    display:block;
+    font-size:11px;
+    font-weight:750;
+    margin-bottom:5px;
+}
+
+select,
+input[type="date"],
+input[type="text"]{
+    width:100%;
+    padding:12px;
+    border:0;
+    border-radius:11px;
+    background:white;
+    color:#111827;
+    outline:none;
+}
+
+.search{
+    margin-top:10px;
+}
+
+.action-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+}
+
+.btn{
+    padding:11px 14px;
+    border:0;
+    border-radius:10px;
+    color:white;
+    font-weight:750;
+    cursor:pointer;
+}
+
+.green{
+    background:#00a844;
+}
+
+.red{
+    background:#e53935;
+}
+
+.blue{
+    background:#1976d2;
+}
+
+.orange{
+    background:#f39c12;
+    color:#111;
+}
+
+.purple{
+    background:#7b1fa2;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.stat{
+    padding:13px 7px;
+    text-align:center;
+    border-radius:13px;
+    background:#ffffff15;
+    border:1px solid #ffffff25;
+}
+
+.stat b{
+    display:block;
+    font-size:21px;
+}
+
+.stat small{
+    font-size:10px;
+    opacity:.7;
+}
+
+.safe{
+    color:#69f0ae;
+}
+
+.danger{
+    color:#ff8a80;
+}
+
+.warn{
+    color:#ffd54f;
+}
+
+.table-box{
+    overflow:auto;
+    background:white;
+    border-radius:15px;
+}
+
+table{
+    width:100%;
+    min-width:650px;
+    border-collapse:collapse;
+    color:#111827;
+}
+
+th{
+    padding:11px 8px;
+    background:#182848;
+    color:white;
+    font-size:12px;
+    position:sticky;
+    top:0;
+}
+
+td{
+    padding:9px 8px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+    font-size:12px;
+}
+
+td.name{
+    text-align:left;
+    font-weight:650;
+}
+
+tr.present{
+    background:#dcf8e3;
+}
+
+.check{
+    width:20px;
+    height:20px;
+    accent-color:#00a844;
+}
+
+.status{
+    padding:5px 8px;
+    border-radius:8px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.present-status{
+    background:#c8f7d5;
+    color:#087f23;
+}
+
+.absent-status{
+    background:#ffd3d0;
+    color:#b71c1c;
+}
+
+.message{
+    min-height:20px;
+    text-align:center;
+    font-size:12px;
+    font-weight:700;
+    margin-top:10px;
+}
+
+.loading{
+    padding:25px;
+    text-align:center;
+    color:#555;
+}
+
+@media(max-width:650px){
+
+    .controls{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .action-row .btn{
+        flex:1 1 45%;
+    }
+
+    .logout{
+        font-size:10px;
+        padding:8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <button
+            class="back"
+            onclick="goDashboard()">
+            ←
+        </button>
+
+        <div class="title">
+
+            <h1>📋 Attendance</h1>
+
+            <p>
+                B.Pharmacy • 7th Semester
+            </p>
+
+        </div>
+
+        <button
+            class="logout"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- USER -->
+
+    <div class="card">
+
+        <div class="userbar">
+
+            <span>👤 Logged in as</span>
+
+            <strong id="userName">
+                —
+            </strong>
+
+            <span class="spacer"></span>
+
+            <span id="userRole">
+                Student
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTROLS -->
+
+    <div class="card">
+
+        <div class="controls">
+
+            <div>
+
+                <label>
+                    📚 Subject
+                </label>
+
+                <select id="subject">
+
+                    <option value="">
+                        Select Subject
+                    </option>
+
+                    <option>
+                        Instrumental Methods of Analysis
+                    </option>
+
+                    <option>
+                        Novel Drug Delivery System
+                    </option>
+
+                    <option>
+                        Industrial Pharmacy II
+                    </option>
+
+                    <option>
+                        Practice School
+                    </option>
+
+                    <option>
+                        Instrumental Methods of Analysis – Practical
+                    </option>
+
+                    <option>
+                        Practice School / Training
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    📅 Attendance Date
+                </label>
+
+                <input
+                    type="date"
+                    id="attendanceDate">
+
+            </div>
+
+            <div>
+
+                <label>
+                    👥 Group / Attendance Mode
+                </label>
+
+                <select id="group">
+                    <option value="ALL">All Groups (Daily)</option>
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <input
+            id="search"
+            class="search"
+            type="text"
+            placeholder="🔍 Search name or enrollment..."
+            oninput="renderTable()">
+
+
+        <div class="action-row">
+
+            <button
+                class="btn green"
+                onclick="markAll(true)">
+                ✅ All Present
+            </button>
+
+            <button
+                class="btn red"
+                onclick="markAll(false)">
+                ❌ All Absent
+            </button>
+
+            <button
+                class="btn orange"
+                onclick="resetAttendance()">
+                🔄 Reset
+            </button>
+
+            <button
+                class="btn blue"
+                onclick="saveAttendance()">
+                💾 Save Attendance
+            </button>
+
+            <button
+                class="btn purple"
+                onclick="loadAttendance()">
+                🔄 Load
+            </button>
+
+            <button
+                class="btn green"
+                onclick="saveAndPrint()">
+                🖨️ Save & Print
+            </button>
+
+        </div>
+
+        <div
+            id="message"
+            class="message">
+        </div>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="card">
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <b
+                    id="present"
+                    class="safe">
+                    0
+                </b>
+
+                <small>
+                    Present
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <b
+                    id="absent"
+                    class="danger">
+                    0
+                </b>
+
+                <small>
+                    Absent
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <b id="total">
+                    0
+                </b>
+
+                <small>
+                    Total
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <b
+                    id="percentage"
+                    class="warn">
+                    0%
+                </b>
+
+                <small>
+                    Percentage
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="card">
+
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            S.No.
+                        </th>
+
+                        <th>
+                            Enrollment
+                        </th>
+
+                        <th>
+                            Student Name
+                        </th>
+
+                        <th>
+                            Present
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="attendanceBody">
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="loading">
+
+                            Loading students...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycby2wlNgfHgpJjKhYpEx6sEPJsy5NhN2MwdAEF3h6v1l3RsOONTkL42wdGonfXWv9DogEg/exec";
+
+const loggedIn = sessionStorage.getItem("BP7_LOGGED_IN");
+const session = sessionStorage.getItem("BP7_SESSION");
+const userId = sessionStorage.getItem("BP7_USER_ID");
+const userName = sessionStorage.getItem("BP7_USER_NAME");
+const userRole = sessionStorage.getItem("BP7_ROLE");
+const enrollment = sessionStorage.getItem("BP7_ENROLLMENT");
+
+function apiGet(action, params={}) {
+    const q = new URLSearchParams({action, ...params});
+    return fetch(API_URL + "?" + q.toString(), {cache:"no-store"}).then(async r => {
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch(e) { throw new Error("Invalid API response"); }
+        if (!r.ok) throw new Error(data.message || "Server error");
+        return data;
+    });
+}
+
+function apiPost(action, data={}) {
+    const body = new URLSearchParams({action, ...data});
+    return fetch(API_URL, {
+        method:"POST",
+        body,
+        cache:"no-store"
+    }).then(async r => {
+        const text = await r.text();
+        let result;
+        try { result = JSON.parse(text); } catch(e) { throw new Error("Invalid API response"); }
+        if (!r.ok) throw new Error(result.message || "Server error");
+        return result;
+    });
+}
+
+function clearSession() {
+    sessionStorage.clear();
+}
+
+function forceLogin() {
+    clearSession();
+    window.location.replace("index.html");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+function escapeJS(value) {
+    return String(value ?? "")
+        .replaceAll("\\","\\\\")
+        .replaceAll("'","\\'")
+        .replaceAll("\n","\\n")
+        .replaceAll("\r","\\r");
+}
+
+if(loggedIn !== "true" || !session) forceLogin();
+
+document.getElementById("userName").textContent=userName||userId||"User";
+document.getElementById("userRole").textContent=String(userRole).toLowerCase()==="admin"?"🔐 Administrator":"🎓 Student";
+
+let students=[];
+let activeStudents=[];
+let attendance={};
+
+const params=new URLSearchParams(window.location.search);
+const initialGroup=params.get("group") || "ALL";
+
+function today(){
+    const d=new Date();
+    const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+    return local.toISOString().slice(0,10);
+}
+
+const dateInput=document.getElementById("attendanceDate");
+dateInput.value=today();
+
+function draftKey(){
+    const subject=document.getElementById("subject").value||"";
+    const date=document.getElementById("attendanceDate").value||"";
+    const group=document.getElementById("group").value||"ALL";
+    return `BP7_ATTENDANCE_DRAFT_${date}_${group}_${subject}`;
+}
+
+function saveDraft(){
+    try{
+        localStorage.setItem(draftKey(),JSON.stringify(attendance));
+    }catch(_){}
+}
+
+function loadDraft(){
+    try{
+        const raw=localStorage.getItem(draftKey());
+        attendance=raw ? JSON.parse(raw) : {};
+    }catch(_){ attendance={}; }
+}
+
+function clearDraft(){
+    try{localStorage.removeItem(draftKey());}catch(_){}
+}
+
+async function loadStudents(){
+    try{
+        const result=await apiGet("getStudents",{token:session});
+        if(!result.success) throw new Error(result.message||"Unable to load students");
+        students=result.students||[];
+        populateGroups(result.groups||[]);
+        activeStudents=students.slice();
+        loadDraft();
+        renderTable();
+        updateStats();
+    }catch(error){
+        document.getElementById("attendanceBody").innerHTML=
+            `<tr><td colspan="5" class="loading">❌ ${escapeHTML(error.message)}</td></tr>`;
+        showMessage("❌ "+error.message,"error");
+    }
+}
+
+function populateGroups(groups){
+    const select=document.getElementById("group");
+    if(!select) return;
+    const list=[...new Set((groups.length?groups:students.map(s=>s.group)).filter(Boolean))].sort();
+    select.innerHTML='<option value="ALL">All Groups (Daily)</option>'+
+        list.map(g=>`<option value="${escapeHTML(g)}">Group ${escapeHTML(g)}</option>`).join("");
+    select.value=list.includes(initialGroup)?initialGroup:"ALL";
+}
+
+function refreshActiveStudents(){
+    const group=document.getElementById("group").value||"ALL";
+    activeStudents=students.filter(s=>group==="ALL" || String(s.group||"")===group);
+    renderTable();
+    updateStats();
+}
+
+function renderTable(){
+    const body=document.getElementById("attendanceBody");
+    const search=(document.getElementById("search").value||"").toLowerCase().trim();
+
+    const filtered=activeStudents.filter(s=>{
+        const text=`${s.name||""} ${s.enrollment||""}`.toLowerCase();
+        return !search || text.includes(search);
+    });
+
+    if(!filtered.length){
+        body.innerHTML='<tr><td colspan="5" class="loading">📭 No students found.</td></tr>';
+        return;
+    }
+
+    body.innerHTML=filtered.map((student,index)=>{
+        const present=attendance[student.enrollment]===true;
+        return `<tr class="${present?"present":""}">
+            <td>${index+1}</td>
+            <td>${escapeHTML(student.enrollment)}</td>
+            <td class="name">${escapeHTML(student.name)}</td>
+            <td>
+                <input class="check" type="checkbox" ${present?"checked":""}
+                    onchange="changeAttendance('${escapeJS(student.enrollment)}',this.checked)">
+            </td>
+            <td><span class="status ${present?"present-status":"absent-status"}">${present?"PRESENT":"ABSENT"}</span></td>
+        </tr>`;
+    }).join("");
+}
+
+function changeAttendance(enrollment,status){
+    attendance[enrollment]=!!status;
+    saveDraft();
+    renderTable();
+    updateStats();
+}
+
+function markAll(status){
+    activeStudents.forEach(s=>attendance[s.enrollment]=!!status);
+    saveDraft();
+    renderTable();
+    updateStats();
+    showMessage(status?"✅ Selected group marked Present.":"❌ Selected group marked Absent.","success");
+}
+
+function updateStats(){
+    const total=activeStudents.length;
+    const present=activeStudents.filter(s=>attendance[s.enrollment]===true).length;
+    const absent=total-present;
+    const pct=total?present/total*100:0;
+    document.getElementById("present").textContent=present;
+    document.getElementById("absent").textContent=absent;
+    document.getElementById("total").textContent=total;
+    document.getElementById("percentage").textContent=pct.toFixed(1)+"%";
+}
+
+function buildRecords(){
+    return activeStudents.map(s=>({
+        enrollment:s.enrollment,
+        name:s.name,
+        group:s.group||"",
+        status:attendance[s.enrollment]===true?"Present":"Absent"
+    }));
+}
+
+async function saveAttendance(showMessageAfter=true){
+    const subject=document.getElementById("subject").value;
+    const date=document.getElementById("attendanceDate").value;
+    const group=document.getElementById("group").value||"ALL";
+
+    if(!subject) { showMessage("⚠️ Please select a subject.","error"); return false; }
+    if(!date) { showMessage("⚠️ Please select attendance date.","error"); return false; }
+    if(!activeStudents.length) { showMessage("⚠️ No students in the selected group.","error"); return false; }
+
+    const records=buildRecords();
+    showMessage("⏳ Saving attendance to Google Sheets...","success");
+
+    try{
+        const result=await apiPost("saveAttendance",{
+            token:session,
+            userId,
+            subject,
+            date,
+            group,
+            records:JSON.stringify(records)
+        });
+        if(!result.success) throw new Error(result.message||"Unable to save attendance");
+
+        clearDraft();
+        if(showMessageAfter) showMessage(`✅ Saved ${result.total||records.length} attendance records for ${date}.`,"success");
+        return true;
+    }catch(error){
+        console.error(error);
+        showMessage("❌ "+error.message,"error");
+        return false;
+    }
+}
+
+async function saveAndPrint(){
+    const saved=await saveAttendance(false);
+    if(!saved) return;
+    showMessage("✅ Attendance saved. Opening print dialog...","success");
+    setTimeout(()=>window.print(),250);
+}
+
+async function loadAttendance(){
+    const subject=document.getElementById("subject").value;
+    const date=document.getElementById("attendanceDate").value;
+    const group=document.getElementById("group").value||"ALL";
+
+    if(!subject) return showMessage("⚠️ Select a subject first.","error");
+    if(!date) return showMessage("⚠️ Select a date first.","error");
+
+    try{
+        const result=await apiGet("getAttendance",{token:session,subject,date,group});
+        if(!result.success) throw new Error(result.message||"Unable to load attendance");
+
+        attendance=result.attendance||{};
+        saveDraft();
+        renderTable();
+        updateStats();
+        showMessage("✅ Saved attendance loaded from Google Sheets.","success");
+    }catch(error){
+        showMessage("❌ "+error.message,"error");
+    }
+}
+
+function resetAttendance(){
+    if(!confirm("Reset the current local attendance draft? Google Sheets will not be changed.")) return;
+    attendance={};
+    clearDraft();
+    renderTable();
+    updateStats();
+    showMessage("🔄 Local attendance reset.","success");
+}
+
+function showMessage(text,type){
+    const el=document.getElementById("message");
+    el.textContent=text;
+    el.style.color=type==="error"?"#ffb3b3":"#69f0ae";
+}
+
+function goDashboard(){window.location.href="dashboard.html";}
+async function logout(){try{await apiPost("logout",{token:session});}catch(_){} clearSession();window.location.replace("index.html");}
+
+document.getElementById("search").addEventListener("input",renderTable);
+document.getElementById("group").addEventListener("change",()=>{attendance={};clearDraft();refreshActiveStudents();});
+document.getElementById("subject").addEventListener("change",()=>{attendance={};clearDraft();});
+document.getElementById("attendanceDate").addEventListener("change",()=>{attendance={};clearDraft();});
+loadStudents();
+
+</script>
+
+</body>
+</html>
